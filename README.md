@@ -1,472 +1,235 @@
-\# 📈 Binance Futures Testnet Trading Bot
+# 📈 Binance Futures Testnet Trading Bot
 
-
-
-A simplified Python-based trading bot that interacts with the \*\*Binance Futures Testnet (USDT-M)\*\*.
-
+A simplified Python-based trading bot that interacts with the **Binance Futures Testnet (USDT-M)**.
 It supports placing and managing orders via a clean CLI interface, with structured logging and error handling.
 
+---
 
+## 🚀 Features
 
-\---
+### ✅ Core Features
 
+* Place **MARKET** and **LIMIT** orders
+* Supports both **BUY** and **SELL**
+* Input via CLI (arguments + interactive prompts)
+* Displays:
 
+  * Order summary
+  * Order response (orderId, status, executedQty, avgPrice)
+  * Success / failure messages
 
-\## 🚀 Features
+### 🧠 Additional Features (Bonus)
 
+* Enhanced CLI UX using **Typer + Rich**
+* Structured logging (requests, responses, errors)
+* Automatic order status refetch after placement
+* Order status checker
+* Cancel open orders
+* Retry mechanism for order updates
 
+---
 
-\### ✅ Core Features
-
-
-
-\* Place \*\*MARKET\*\* and \*\*LIMIT\*\* orders
-
-\* Supports both \*\*BUY\*\* and \*\*SELL\*\*
-
-\* Input via CLI (arguments + interactive prompts)
-
-\* Displays:
-
-
-
-&#x20; \* Order summary
-
-&#x20; \* Order response (orderId, status, executedQty, avgPrice)
-
-&#x20; \* Success / failure messages
-
-
-
-\### 🧠 Additional Features (Bonus)
-
-
-
-\* Enhanced CLI UX using \*\*Typer + Rich\*\*
-
-\* Structured logging (requests, responses, errors)
-
-\* Automatic order status refetch after placement
-
-\* Order status checker
-
-\* Cancel open orders
-
-\* Retry mechanism for order updates
-
-
-
-\---
-
-
-
-\## 🏗️ Project Structure
-
-
+## 🏗️ Project Structure
 
 ```
-
-trading\_bot/
-
+trading_bot/
 │
-
 ├── bot/
-
-│   ├── \_\_init\_\_.py
-
+│   ├── __init__.py
 │   ├── client.py          # Binance API wrapper
-
 │   ├── orders.py          # Order logic
-
 │   ├── validators.py      # Input validation
-
-│   ├── logging\_config.py  # Logging setup
-
+│   ├── logging_config.py  # Logging setup
 │
-
 ├── cli.py                 # CLI entry point
-
 ├── config.py              # API config loader
-
 ├── requirements.txt
-
 ├── README.md
-
 └── logs/
-
-&#x20;   └── trading.log
-
+    └── trading.log
 ```
 
+---
 
+## ⚙️ Setup Instructions
 
-\---
-
-
-
-\## ⚙️ Setup Instructions
-
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the repository
 
 ```
-
 git clone <your-repo-url>
-
-cd trading\_bot
-
+cd trading_bot
 ```
 
+---
 
+### 2. Create virtual environment
 
-\---
-
-
-
-\### 2. Create virtual environment
-
-
-
-\*\*Windows\*\*
-
-
+**Windows**
 
 ```
-
 python -m venv venv
-
-venv\\Scripts\\activate
-
+venv\Scripts\activate
 ```
 
-
-
-\*\*Linux/Mac\*\*
-
-
+**Linux/Mac**
 
 ```
-
 python3 -m venv venv
-
 source venv/bin/activate
-
 ```
 
+---
 
-
-\---
-
-
-
-\### 3. Install dependencies
-
-
+### 3. Install dependencies
 
 ```
-
 pip install -r requirements.txt
-
 ```
 
+---
 
-
-\---
-
-
-
-\### 4. Setup environment variables
-
-
+### 4. Setup environment variables
 
 Create a `.env` file in the root directory:
 
-
-
+```
+BINANCE_API_KEY=your_testnet_api_key
+BINANCE_API_SECRET=your_testnet_secret
+BASE_URL=https://testnet.binancefuture.com
 ```
 
-BINANCE\_API\_KEY=your\_testnet\_api\_key
+⚠️ Use **Binance Futures Testnet credentials only**
 
-BINANCE\_API\_SECRET=your\_testnet\_secret
+---
 
-BASE\_URL=https://testnet.binancefuture.com
+## ▶️ Usage
 
-```
+### 🔹 Place Order
 
-
-
-⚠️ Use \*\*Binance Futures Testnet credentials only\*\*
-
-
-
-\---
-
-
-
-\## ▶️ Usage
-
-
-
-\### 🔹 Place Order
-
-
-
-\#### Using CLI arguments:
-
-
+#### Using CLI arguments:
 
 ```
-
 python cli.py order --symbol BTCUSDT --side BUY --order-type MARKET --quantity 0.001
-
 ```
 
-
-
-\#### Interactive mode:
-
-
+#### Interactive mode:
 
 ```
-
 python cli.py order
-
 ```
 
+---
 
-
-\---
-
-
-
-\### 🔹 Check Order Status
-
-
+### 🔹 Check Order Status
 
 ```
-
-python cli.py status --symbol BTCUSDT --order-id <order\_id>
-
+python cli.py status --symbol BTCUSDT --order-id <order_id>
 ```
 
+---
 
-
-\---
-
-
-
-\### 🔹 Cancel Order
-
-
+### 🔹 Cancel Order
 
 ```
-
-python cli.py cancel --symbol BTCUSDT --order-id <order\_id>
-
+python cli.py cancel --symbol BTCUSDT --order-id <order_id>
 ```
 
+---
 
+## 🧪 Example Outputs
 
-\---
-
-
-
-\## 🧪 Example Outputs
-
-
-
-\### MARKET Order (Executed)
-
-
+### MARKET Order (Executed)
 
 ```
-
 ✅ Order Filled Successfully
-
 Order ID: 123456
-
 Status: FILLED
-
 Executed Qty: 0.001
-
 Average Price: 64000
-
 ```
 
+---
 
-
-\---
-
-
-
-\### LIMIT Order (Pending)
-
-
+### LIMIT Order (Pending)
 
 ```
-
 ⏳ Order Placed (Pending Execution)
-
 Note: LIMIT order executes only when market reaches your price
-
 ```
 
+---
 
-
-\---
-
-
-
-\## 🧾 Logging
-
-
+## 🧾 Logging
 
 Logs are stored in:
 
-
-
 ```
-
 logs/trading.log
-
 ```
 
-
-
-\### Example log:
-
-
+### Example log:
 
 ```
-
-2026-03-20 | INFO | ORDER\_REQUEST | symbol=BTCUSDT side=BUY type=LIMIT qty=0.002 price=60000
-
-2026-03-20 | INFO | API\_REQUEST | endpoint=/fapi/v1/order ...
-
-2026-03-20 | INFO | API\_RESPONSE | orderId=12345 status=NEW ...
-
-2026-03-20 | INFO | ORDER\_UPDATE | orderId=12345 status=FILLED ...
-
-2026-03-20 | INFO | ORDER\_SUCCESS | orderId=12345 completed
-
+2026-03-20 | INFO | ORDER_REQUEST | symbol=BTCUSDT side=BUY type=LIMIT qty=0.002 price=60000
+2026-03-20 | INFO | API_REQUEST | endpoint=/fapi/v1/order ...
+2026-03-20 | INFO | API_RESPONSE | orderId=12345 status=NEW ...
+2026-03-20 | INFO | ORDER_UPDATE | orderId=12345 status=FILLED ...
+2026-03-20 | INFO | ORDER_SUCCESS | orderId=12345 completed
 ```
 
+---
 
+## ⚠️ Important Notes
 
-\---
+* This project uses **Binance Futures Testnet**
+* No real funds are used
+* LIMIT orders may remain in `NEW` state until price conditions are met
+* MARKET orders typically execute instantly
 
+---
 
-
-\## ⚠️ Important Notes
-
-
-
-\* This project uses \*\*Binance Futures Testnet\*\*
-
-\* No real funds are used
-
-\* LIMIT orders may remain in `NEW` state until price conditions are met
-
-\* MARKET orders typically execute instantly
-
-
-
-\---
-
-
-
-\## 📦 Requirements
-
-
+## 📦 Requirements
 
 ```
-
 requests
-
 typer
-
 python-dotenv
-
 rich
-
 ```
 
+---
 
+## 🧠 Assumptions
 
-\---
+* User has a valid Binance Futures Testnet account
+* API keys are correctly configured
+* System time is synchronized (required for Binance API)
 
+---
 
-
-\## 🧠 Assumptions
-
-
-
-\* User has a valid Binance Futures Testnet account
-
-\* API keys are correctly configured
-
-\* System time is synchronized (required for Binance API)
-
-
-
-\---
-
-
-
-\## 🏁 Summary
-
-
+## 🏁 Summary
 
 This project demonstrates:
 
+* Clean modular architecture
+* Secure API integration
+* Robust error handling
+* Professional logging practices
+* User-friendly CLI design
 
+---
 
-\* Clean modular architecture
+## 📌 Future Improvements
 
-\* Secure API integration
+* Stop-Limit / OCO orders
+* Web UI dashboard
+* Real-time price tracking
+* Strategy automation
 
-\* Robust error handling
+---
 
-\* Professional logging practices
-
-\* User-friendly CLI design
-
-
-
-\---
-
-
-
-\## 📌 Future Improvements
-
-
-
-\* Stop-Limit / OCO orders
-
-\* Web UI dashboard
-
-\* Real-time price tracking
-
-\* Strategy automation
-
-
-
-\---
-
-
-
-\## 👨‍💻 Author
-
-
+## 👨‍💻 Author
 
 Ayush Kumar
 
-
-
-\---
-
-
-
+---
