@@ -56,7 +56,7 @@ trading_bot/
 ### 1. Clone the repository
 
 ```
-git clone <your-repo-url>
+git clone https://github.com/AYUSH-KUMAR02/Binance-Trading-Bot.git
 cd trading_bot
 ```
 
